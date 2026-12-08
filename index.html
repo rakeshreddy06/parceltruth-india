@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free calculators, policy references and parcel packing tools for Indian parcel shipping across private couriers, aggregators and India Post.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#172820">
+  <title>ParcelTruth India</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23172820'/%3E%3Cpath d='M7 11h18v13H7zM7 11l4-4h10l4 4M16 7v10' fill='none' stroke='%23d6ed9c' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <p class="trust-badge">Free · Zero Login · Zero Ads · Runs 100% in Your Browser</p>
+      <h1>ParcelTruth India</h1>
+      <p class="intro">Estimate what you spend per successful delivery, check how carriers weigh your parcels, and prepare evidence for a weight dispute.</p>
+      <p class="verified">Provider policies last verified <strong id="last-verified">—</strong></p>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="ParcelTruth tools">
+    <ul class="wrap">
+      <li><a href="#logistics">Margins</a></li>
+      <li><a href="#box">Box weight</a></li>
+      <li><a href="#matrix">Providers</a></li>
+      <li><a href="#dispute">Disputes</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap" id="main-content" tabindex="-1">
+    <noscript><p class="notice">Enable JavaScript to use the calculators, policy reference and checklist.</p></noscript>
+
+    <section class="tool-section" id="logistics" aria-labelledby="logistics-title">
+      <header class="section-heading">
+        <h2 id="logistics-title">True Landed Logistics &amp; RTO Margin Simulator</h2>
+        <p>Spread logistics costs across successful deliveries. RTO means return to origin and COD means cash on delivery.</p>
+      </header>
+      <div class="preset-area">
+        <h3 id="category-preset-heading">Illustrative Benchmarks</h3>
+        <div class="choices category-choices" id="category-presets" role="group" aria-labelledby="category-preset-heading" aria-describedby="category-note"></div>
+        <p class="hint scenario-note" id="category-note"></p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="panel form-panel" id="logistics-form" aria-label="Logistics inputs" autocomplete="off">
+          <fieldset>
+            <legend>Order economics</legend>
+            <div class="field-grid">
+              <label>Order value (₹)<input name="orderValue" type="number" min="1" max="10000000" step="0.01" inputmode="decimal" required></label>
+              <label>Product cost (₹)<input name="productCogs" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" required></label>
+              <label>Ad cost per dispatched order (₹)<input name="adCostPerOrder" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" required></label>
+              <label>Monthly orders dispatched<input name="monthlyOrders" type="number" min="1" max="10000000" step="1" inputmode="numeric" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Freight &amp; returns</legend>
+            <div class="field-grid">
+              <label>Headline forward freight before GST (₹)<input name="forwardFreight" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
+              <label>GST applied to charges (%)<input name="gstOnFreightPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+              <label>COD orders returned to origin (%)<input name="codRtoPct" type="number" min="0" max="95" step="0.01" inputmode="decimal" required></label>
+              <label>Prepaid orders returned to origin (%)<input name="prepaidRtoPct" type="number" min="0" max="95" step="0.01" inputmode="decimal" required></label>
+              <label>Return freight as a multiple of forward freight (×)<input name="rtoMultiplier" type="number" min="0" max="20" step="0.01" inputmode="decimal" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>COD fees &amp; weight disputes</legend>
+            <div class="field-grid">
+              <label>Orders paid on delivery (%)<input name="codSharePct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+              <label>Flat COD fee before GST (₹)<input name="codFeeFlat" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
+              <label>COD fee as a share of order value (%)<input name="codFeePct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+              <label>Orders with a weight penalty (%)<input name="weightDisputeRatePct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+              <label>Average weight penalty before GST (₹)<input name="avgWeightDisputePenalty" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
+            </div>
+            <p class="hint">The model uses the higher of the flat and percentage COD fees on delivered COD orders.</p>
+          </fieldset>
+        </form>
+
+        <div class="panel results-panel" aria-live="polite" aria-label="Live logistics estimate">
+          <p class="notice" id="logistics-error" hidden></p>
+          <div id="logistics-results">
+            <div class="result-hero">
+              <h3>True logistics per delivered order</h3>
+              <p class="hero-value" id="true-logistics">—</p>
+              <p class="hero-detail"><span id="logistics-revenue">—</span> <span id="headline-multiple">—</span></p>
+            </div>
+            <div class="result-content">
+              <h4>Cost breakdown per delivered order</h4>
+              <div class="stack" id="cost-bar" aria-hidden="true">
+                <span class="forward"></span><span class="rto"></span><span class="cod"></span><span class="weight"></span>
+              </div>
+              <dl class="breakdown">
+                <div><dt><i class="forward" aria-hidden="true"></i>Forward incl. tax</dt><dd id="forward-cost">—</dd></div>
+                <div><dt><i class="rto" aria-hidden="true"></i>RTO burn</dt><dd id="rto-cost">—</dd></div>
+                <div><dt><i class="cod" aria-hidden="true"></i>COD fees</dt><dd id="cod-cost">—</dd></div>
+                <div><dt><i class="weight" aria-hidden="true"></i>Weight disputes</dt><dd id="weight-cost">—</dd></div>
+              </dl>
+              <dl class="metric-grid">
+                <div><dt>Net profit per delivered order</dt><dd id="profit-order">—</dd></div>
+                <div><dt>Monthly net profit</dt><dd id="monthly-profit">—</dd></div>
+                <div><dt>Monthly RTO burn</dt><dd id="monthly-rto">—</dd></div>
+                <div><dt>Estimated monthly deliveries</dt><dd id="monthly-deliveries">—</dd></div>
+                <div><dt>Monthly total logistics</dt><dd id="monthly-logistics">—</dd></div>
+                <div><dt>Ad cost per delivered order</dt><dd id="delivered-ad-cost">—</dd></div>
+              </dl>
+              <p class="hint" id="delivery-mix"></p>
+              <p class="hint">Net profit uses the costs entered here.</p>
+              <div class="callout" id="break-even">
+                <h4>Break-even COD RTO</h4>
+                <p class="callout-value" id="break-even-value">—</p>
+                <p class="hint" id="break-even-note"></p>
+              </div>
+              <div class="what-if">
+                <h4>What-if savings</h4>
+                <p class="hint">Estimated profit gains per 1,000 dispatched orders. Each change is modelled separately.</p>
+                <dl class="breakdown">
+                  <div><dt>Cut COD RTO by 5 percentage points</dt><dd id="gain-rto">—</dd></div>
+                  <div><dt>Shift 15 percentage points of orders to prepaid</dt><dd id="gain-prepaid">—</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="box" aria-labelledby="box-title">
+      <header class="section-heading">
+        <h2 id="box-title">Volumetric Weight &amp; Box-Bulge Trap Finder</h2>
+        <p>Enter the sealed parcel’s outer dimensions and use the divisor, slab and rate on your service’s rate card.</p>
+      </header>
+      <div class="preset-area">
+        <h3 id="box-preset-heading">Illustrative box presets</h3>
+        <div class="choices box-choices" id="box-presets" role="group" aria-labelledby="box-preset-heading" aria-describedby="box-note"></div>
+        <p class="hint scenario-note" id="box-note"></p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="panel form-panel" id="box-form" aria-label="Parcel measurements" autocomplete="off">
+          <fieldset>
+            <legend>Measure the packed parcel</legend>
+            <div class="field-grid">
+              <label>Length (cm)<input name="lengthCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Breadth (cm)<input name="breadthCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Height (cm)<input name="heightCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Dead weight (kg)<input name="deadWeightKg" type="number" min="0.01" max="1000" step="0.001" inputmode="decimal" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Apply the rate card</legend>
+            <div class="field-grid">
+              <label>Volumetric divisor (cm³/kg)<select name="divisor"><option value="5000">5,000</option><option value="4750">4,750</option><option value="4000">4,000</option></select></label>
+              <label>Slab increment (kg)<select name="slabKg"><option value="0.5">0.5 kg</option><option value="1">1.0 kg</option></select></label>
+              <label>Rate per slab (₹)<input name="ratePerSlab" type="number" value="45" min="0" max="100000" step="0.01" inputmode="decimal" required></label>
+            </div>
+            <p class="hint">The estimate rounds up to the selected increment and applies the same rate to each slab.</p>
+          </fieldset>
+        </form>
+
+        <div class="panel results-panel" aria-live="polite" aria-label="Live billed weight estimate">
+          <p class="notice" id="box-error" hidden></p>
+          <div id="box-results">
+            <div class="result-hero">
+              <h3>Estimated billed slab</h3>
+              <p class="hero-value" id="billed-slab">—</p>
+              <p class="hero-detail"><span id="billing-basis">—</span> <span id="estimated-freight">—</span></p>
+            </div>
+            <div class="result-content">
+              <dl class="metric-grid weight-metrics">
+                <div><dt>Dead weight</dt><dd id="dead-weight">—</dd></div>
+                <div><dt>Volumetric weight</dt><dd id="volumetric-weight">—</dd></div>
+                <div><dt>Chargeable weight</dt><dd id="chargeable-weight">—</dd></div>
+              </dl>
+              <div class="callout" id="bulge-card">
+                <h4>+1 cm Laser-Sorter Bulge Alert</h4>
+                <p class="callout-value" id="bulge-result">—</p>
+                <p class="hint" id="bulge-note"></p>
+              </div>
+              <div class="callout trim" id="trim-card" hidden>
+                <h4>Box-Trim Savings Opportunity</h4>
+                <p class="callout-value" id="trim-result"></p>
+                <p class="hint" id="trim-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="matrix" aria-labelledby="matrix-title">
+      <header class="section-heading">
+        <h2 id="matrix-title">Neutral Aggregator &amp; Carrier Fine-Print Matrix</h2>
+        <p>Compare published terms and check the rate card for the service you book. Payout options and claim terms can depend on the plan or shipment.</p>
+      </header>
+      <div class="subsection-heading">
+        <h3 id="provider-heading">Shipping platforms</h3>
+        <p class="hint" id="filter-note">Filters show publicly documented options. Fast COD can require a paid service or specific plan.</p>
+      </div>
+      <div class="choices filter-choices" id="provider-filters" role="group" aria-label="Filter shipping platforms" aria-describedby="filter-note"></div>
+      <p class="hint result-count" id="provider-count" role="status"></p>
+      <div class="provider-grid" id="providers"></div>
+      <div class="subsection-heading carrier-heading">
+        <h3>Direct carriers</h3>
+        <p class="hint">Divisors and rounding rules apply to the services named below.</p>
+      </div>
+      <div class="carrier-grid" id="carriers"></div>
+    </section>
+
+    <section class="tool-section" id="dispute" aria-labelledby="dispute-title">
+      <header class="section-heading">
+        <h2 id="dispute-title">Weight-Dispute Ticket Generator &amp; Survival Checklist</h2>
+        <p>Use the carrier’s billed weight and your own measurements to prepare a draft. Match the evidence list to the records you have before using it.</p>
+      </header>
+      <div class="tool-grid ticket-grid">
+        <form class="panel form-panel" id="ticket-form" aria-label="Weight dispute details" autocomplete="off">
+          <fieldset>
+            <legend>Shipment details</legend>
+            <p class="hint">Provider, tracking number and order ID are optional. Enter weights and dimensions to generate the draft.</p>
+            <div class="field-grid">
+              <label>Shipping provider<input name="provider" type="text" maxlength="100"></label>
+              <label>Tracking number (AWB)<input name="awb" type="text" maxlength="100" spellcheck="false"></label>
+              <label>Order ID<input name="orderId" type="text" maxlength="100" spellcheck="false"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Measurements &amp; billing</legend>
+            <div class="field-grid">
+              <label>Measured dead weight (kg)<input name="declaredWeightKg" type="number" min="0.01" max="1000" step="0.001" inputmode="decimal" required></label>
+              <label>Weight billed by carrier (kg)<input name="chargedWeightKg" type="number" min="0.01" max="1000" step="0.001" inputmode="decimal" required></label>
+              <label>Length (cm)<input name="lengthCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Breadth (cm)<input name="breadthCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Height (cm)<input name="heightCm" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+              <label>Volumetric divisor (cm³/kg)<select name="divisor"><option value="5000">5,000</option><option value="4750">4,750</option><option value="4000">4,000</option></select></label>
+              <label>Slab increment (kg)<select name="slabKg"><option value="0.5">0.5 kg</option><option value="1">1.0 kg</option></select></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="panel ticket-preview" id="ticket-preview">
+          <h3><label for="ticket-text">Ticket preview</label></h3>
+          <p class="hint" id="ticket-hint">Enter the measurements to see your draft. Shipment details stay in this page.</p>
+          <textarea id="ticket-text" rows="15" readonly spellcheck="false" aria-describedby="ticket-hint" placeholder="Your draft will appear here."></textarea>
+          <pre id="ticket-print"></pre>
+          <div class="actions">
+            <button class="primary-button" id="copy-ticket" type="button" disabled>Copy Ticket</button>
+            <button class="secondary-button" id="print-dispute" type="button">Print Checklist / Ticket</button>
+          </div>
+          <p class="hint action-status" id="copy-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="panel checklist-panel" id="checklist-panel">
+        <div class="checklist-header">
+          <div>
+            <h3>Survival checklist</h3>
+            <p class="hint" id="storage-note">Only checklist ticks are saved locally in this browser. Use Reset checklist to clear them.</p>
+          </div>
+          <button class="secondary-button" id="reset-checklist" type="button">Reset checklist</button>
+        </div>
+        <div class="checklist-progress">
+          <label for="checklist-progress" id="progress-label">Checklist progress</label>
+          <progress id="checklist-progress" max="1" value="0"></progress>
+          <span class="hint" id="checklist-count" role="status"></span>
+        </div>
+        <div id="checklist"></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="glossary" aria-labelledby="glossary-title">
+      <header class="section-heading">
+        <h2 id="glossary-title">Plain-English Logistics Glossary</h2>
+      </header>
+      <div class="glossary-search" role="search" aria-label="Logistics glossary">
+        <label for="glossary-query">Search terms and definitions</label>
+        <input id="glossary-query" type="search" placeholder="Try RTO, delivery or weight" autocomplete="off" enterkeyhint="search">
+      </div>
+      <p class="hint result-count" id="glossary-count" role="status"></p>
+      <dl class="glossary-grid" id="glossary-list"></dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <strong>ParcelTruth India</strong>
+      <p>Free, independent informational reference for Indian parcel shipping across private couriers, aggregators and India Post. Not affiliated with or endorsed by any courier, shipping platform or government agency.</p>
+    </div>
+  </footer>
+</body>
+</html>
